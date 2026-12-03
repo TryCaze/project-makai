@@ -1,5 +1,3 @@
-// js/ui/portraits.js
-
 const PORTRAIT_MAP = {
     reimu_happy:    'images/portraits/reimu_happy.gif',
     reimu_smirk:    'images/portraits/reimu_smirk.gif',

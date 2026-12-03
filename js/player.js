@@ -1,3 +1,4 @@
+// js/player.js
 import { TILE_SIZE, circleCollidesWithMap } from './map.js';
 
 export const player = {
@@ -9,7 +10,7 @@ export const player = {
     direction: 'down',
 };
 
-export function updatePlayer(Input) {
+export function updatePlayer(Input, tiles) {
     let dx = 0, dy = 0;
     if (Input.isHeld('ArrowUp'))    dy -= 1;
     if (Input.isHeld('ArrowDown'))  dy += 1;
@@ -26,10 +27,10 @@ export function updatePlayer(Input) {
     else if (dy !== 0)               player.direction = dy > 0 ? 'down' : 'up';
 
     const nx = player.x + dx;
-    if (!circleCollidesWithMap(nx, player.y, player.radius)) player.x = nx;
+    if (!circleCollidesWithMap(tiles, nx, player.y, player.radius)) player.x = nx;
 
     const ny = player.y + dy;
-    if (!circleCollidesWithMap(player.x, ny, player.radius)) player.y = ny;
+    if (!circleCollidesWithMap(tiles, player.x, ny, player.radius)) player.y = ny;
 }
 
 export function drawPlayer(ctx) {

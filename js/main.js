@@ -1,13 +1,14 @@
+// js/main.js
 import { Input } from './input.js';
 import { createOverworldState } from './states/overworld.js';
 import { createPauseState } from './states/pause.js';
 import { createDialogueState } from './states/dialogue.js';
+import { createBattleState } from './states/battle.js';
 import { preloadPortraits } from './ui/portraits.js';
 
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 
-// Keep the internal canvas resolution proportional to the window
 function resize() {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
@@ -15,7 +16,6 @@ function resize() {
 window.addEventListener('resize', resize);
 resize();
 
-// -------- Game state machine --------
 const game = {
     states: {},
     current: null,
@@ -31,9 +31,9 @@ const game = {
 game.states.overworld = createOverworldState({ game });
 game.states.pause     = createPauseState({ game });
 game.states.dialogue  = createDialogueState({ game, payload: { lines: [], onClose: null } });
+game.states.battle    = createBattleState({ game });
 
-// The dialogue state is created per-use because it needs a payload.
-// Patch setState to build a fresh dialogue state each time:
+// Fresh dialogue state each time (needs a payload)
 const baseSetState = game.setState.bind(game);
 game.setState = function (name, payload) {
     if (name === 'dialogue') {
@@ -42,13 +42,12 @@ game.setState = function (name, payload) {
     baseSetState(name, payload);
 };
 
-game.setState('overworld');
+game.setState('overworld', { worldId: 'overworld' });
 
 preloadPortraits().then(() => {
     console.log('[portraits] preload complete');
 });
 
-// -------- Game loop --------
 let last = performance.now();
 function loop(now) {
     const dt = Math.min(0.05, (now - last) / 1000);

@@ -1,4 +1,3 @@
-// js/ui/dialogueBox.js
 import { Sfx } from '../audio.js';
 import { getPortrait } from './portraits.js';
 
