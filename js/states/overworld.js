@@ -88,6 +88,14 @@ export function createOverworldState({ game }) {
                 return;
             }
 
+            if (window.__startBulletHellRequest) {
+                const enemyId = window.__startBulletHellRequest;
+                window.__startBulletHellRequest = null;
+                game.states.bulletHell.setEnemy(enemyId);
+                game.setState('bulletHell', { enemyId });
+                return;
+            }
+
             // Interact with nearest NPC
             if (Input.justPressed('e')) {
                 let best = null, bestDist = Infinity;
@@ -236,4 +244,10 @@ function drawNpc(ctx, n, nearPlayer) {
         ctx.fillText('press E', n.x, n.y + 40 + bounce);
         ctx.shadowBlur = 0;
     }
+}
+
+if (typeof window !== 'undefined') {
+    window.startBulletHell = (enemyId = 'cirno') => {
+        window.__startBulletHellRequest = enemyId;
+    };
 }

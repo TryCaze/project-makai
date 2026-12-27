@@ -5,6 +5,7 @@ import { createPauseState } from './states/pause.js';
 import { createDialogueState } from './states/dialogue.js';
 import { createBattleState } from './states/battle.js';
 import { preloadPortraits } from './ui/portraits.js';
+import { createBulletHellState } from './states/bulletHell.js';
 
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
@@ -32,7 +33,7 @@ game.states.overworld = createOverworldState({ game });
 game.states.pause     = createPauseState({ game });
 game.states.dialogue  = createDialogueState({ game, payload: { lines: [], onClose: null } });
 game.states.battle    = createBattleState({ game });
-
+game.states.bulletHell = createBulletHellState({ game });
 // Fresh dialogue state each time (needs a payload)
 const baseSetState = game.setState.bind(game);
 game.setState = function (name, payload) {
